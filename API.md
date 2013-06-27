@@ -150,3 +150,17 @@ context.onInclude(function (name, callback) {
   });
 });
 ```
+
+* `context.getBuffer()` Get the template output buffer. Example:
+
+```javascript
+var html = context.getBuffer();
+console.log(html);
+```
+
+* `context.getBuffer()` Returns the template output buffer, and clear. Example:
+
+```javascript
+var html = context.clearBuffer();
+console.log(html);
+```
