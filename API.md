@@ -45,5 +45,26 @@ tinyliquid.run(ast, context, function (err) {
 });
 ```
 
-## The Context Object
+## The Context Instance
 
+When you render the template, you need a context object. The context instance contains the data and filters for rendering. 
+
+1. Create new context:
+
+```javascript
+// empty context
+var context = tinyliquid.newContext();
+
+// with initialized data
+var context = tinyliquid.newContext({
+  locals: {},       // optional, you can call context.setLocals() to add one by one
+  syncLocals: {},   // optional, context.setSyncLocals()
+  asyncLocals: {},  // optional, context.setAsyncLocals()
+  filters: {},      // optional, context.setFilter
+  asyncFilters: {}  // optional, context.setFilter
+});
+
+// clone from other context instance
+var context = tinyliquid.newContext();
+context.from(otherContext);
+```
