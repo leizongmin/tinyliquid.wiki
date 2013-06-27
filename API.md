@@ -71,3 +71,17 @@ context.from(otherContext);
 
 ### 2. Methods
 
+* `context.setLocals(name, value)` Set the locals variable. Example:
+
+```javascript
+context.setLocals('a', 123);
+// the template "a={{a}}" will output "a=123"
+```
+
+* `context.setSyncLocals(name, fn)` Set the locals variable, will get the value from call the function. Example:
+
+```javascript
+context.setSyncLocals('a', function () {
+
+});
+```
