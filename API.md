@@ -218,3 +218,5 @@ context.callFilter('max', [1, 2], function (err, v) {
   console.log('max=%d', v);  // will output "max=2"
 });
 ```
+
+## Custom Tag
