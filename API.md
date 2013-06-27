@@ -181,7 +181,20 @@ context.fetchLocals('a', function (err, v) {
 
 // get list
 context.fetchLocals(['a', 'b'], function (err, v) {
-  if (err) throw err;
+  if (err) console.error(err);
   console.log('a=%d, b=%d', v[0], v[1]);  // will output "a=123, b=456"
+});
+```
+
+* `context.callFilter(name, args, callback)` Call the filter, this is useful in your custom tag. Example:
+
+```javascript
+context.setAsyncFilter('max', function (a, b, callback) {
+  callback(null, Math.max(a, b));
+});
+
+context.callFilter('max', [1, 2], function (err, v) {
+  if (err) console.error(err);
+  console.log('max=%d', v);  // will output "max=2"
 });
 ```
