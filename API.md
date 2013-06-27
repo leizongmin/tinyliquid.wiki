@@ -1,3 +1,4 @@
+
 # Quick Start
 
 ## 1. Parse your template: tinyliquid.parse(template, [options])
