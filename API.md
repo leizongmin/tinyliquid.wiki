@@ -49,7 +49,7 @@ tinyliquid.run(ast, context, function (err) {
 
 When you render the template, you need a context object. The context instance contains the data and filters for rendering. 
 
-1. Create new context:
+### 1. Create new context:
 
 ```javascript
 // empty context
@@ -68,3 +68,6 @@ var context = tinyliquid.newContext({
 var context = tinyliquid.newContext();
 context.from(otherContext);
 ```
+
+### 2. Methods
+
