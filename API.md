@@ -75,13 +75,34 @@ context.from(otherContext);
 
 ```javascript
 context.setLocals('a', 123);
-// the template "a={{a}}" will output "a=123"
 ```
+
+Template `a={{a}}` will output `a=123`
 
 * `context.setSyncLocals(name, fn)` Set the locals variable, will get the value from call the function. Example:
 
 ```javascript
-context.setSyncLocals('a', function () {
-
+context.setSyncLocals('a', function (name, context) {
+  // the first argument is "a"
+  // the second argument is the current context instance
+  return name + ':123';
 });
 ```
+
+Template `a={{a}}` will output `a=a:123`
+
+* `context.setAsyncLocals(name, fn)` Set the locals variable, will get the value from call the async function. Example:
+
+```javascript
+context.setAsyncLocals('a', function (name, callback, context) {
+  // the first argument is "a"
+  // the secode argument is a callback function
+  // the third argument is the current context instance
+  setTimeout(function () {
+    callback(null, name + ':123';
+  }, 100);
+});
+```
+
+Template `a={{a}}` will output `a=a:123`
+
