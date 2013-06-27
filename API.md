@@ -133,3 +133,20 @@ context.setAsyncFilter('max', function (a, b, callback, context) {
 
 Template `max={{ 1 | max: 2 }}` will output ` max=2`
 
+* `context.onInclude(fn)` Set the include file handler. Example:
+
+```javascript
+context.onInclude(function (name, callback) {
+  // the first argument is the file name, if the tag is "{% include "abc" %}" then name="abc"
+  // you should resolve the file name firstly
+  // the secode argument is a callback function
+  // 1. read the file
+  fs.readFile(resolveTemplatePath(name), 'utf8', function (err, text) {
+    if (err) return callback(err);
+    // 2. compile the template
+    var ast = tinyliquid.compile(text);
+    // 3. callback
+    callback(null, ast);
+  });
+});
+```
