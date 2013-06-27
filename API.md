@@ -106,3 +106,30 @@ context.setAsyncLocals('a', function (name, callback, context) {
 
 Template `a={{a}}` will output `a=a:123`
 
+* `context.setFilter(name, fn)` Set the sync filter. Example:
+
+```javascript
+context.setFilter('max', function (a, b, context) {
+  // a and b is the filter arguments
+  // the last argument is the current context instance
+  return Math.max(a, b);
+});
+```
+
+Template `max={{ 1 | max: 2 }}` will output ` max=2`
+
+* `context.setAsyncFilter(name, fn)` Set the async filter. Example:
+
+```javascript
+context.setAsyncFilter('max', function (a, b, callback, context) {
+  // a and b is the filter arguments
+  // the last but one argument is a callback function
+  // the last argument is the current context instance
+  setTimeout(function () {
+    callback(null, Math.max(a, b));
+  }, 100);
+});
+```
+
+Template `max={{ 1 | max: 2 }}` will output ` max=2`
+
