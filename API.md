@@ -164,3 +164,24 @@ console.log(html);
 var html = context.clearBuffer();
 console.log(html);
 ```
+
+* `context.fetchLocals(list, callback)` Get the locals value, this is useful in your custom tag. Example:
+
+```javascript
+context.setLocals('a', 123);
+context.setAsyncLocals('b', function (name, callback) {
+  callback(null, 456);
+});
+
+// get single
+context.fetchLocals('a', function (err, v) {
+  if (err) throw err;
+  console.log('a=%d', v);  // will output "a=123"
+});
+
+// get list
+context.fetchLocals(['a', 'b'], function (err, v) {
+  if (err) throw err;
+  console.log('a=%d, b=%d', v[0], v[1]);  // will output "a=123, b=456"
+});
+```
