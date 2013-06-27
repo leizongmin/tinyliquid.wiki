@@ -71,7 +71,9 @@ context.from(otherContext);
 
 ### 2. Methods
 
-* `context.setLocals(name, value)` Set the locals variable. Example:
+* **Set the locals variable** `context.setLocals(name, value)`
+
+Example:
 
 ```javascript
 context.setLocals('a', 123);
@@ -79,7 +81,9 @@ context.setLocals('a', 123);
 
 Template `a={{a}}` will output `a=123`
 
-* `context.setSyncLocals(name, fn)` Set the locals variable, will get the value from call the function. Example:
+* **Set the locals variable, will get the value from call the function** `context.setSyncLocals(name, fn)`
+
+Example:
 
 ```javascript
 context.setSyncLocals('a', function (name, context) {
@@ -91,7 +95,9 @@ context.setSyncLocals('a', function (name, context) {
 
 Template `a={{a}}` will output `a=a:123`
 
-* `context.setAsyncLocals(name, fn)` Set the locals variable, will get the value from call the async function. Example:
+* **Set the locals variable, will get the value from call the async function** `context.setAsyncLocals(name, fn)`
+
+Example:
 
 ```javascript
 context.setAsyncLocals('a', function (name, callback, context) {
@@ -106,7 +112,9 @@ context.setAsyncLocals('a', function (name, callback, context) {
 
 Template `a={{a}}` will output `a=a:123`
 
-* `context.setFilter(name, fn)` Set the sync filter. Example:
+* **Set the sync filter** `context.setFilter(name, fn)`
+
+Example:
 
 ```javascript
 context.setFilter('max', function (a, b, context) {
@@ -118,7 +126,9 @@ context.setFilter('max', function (a, b, context) {
 
 Template `max={{ 1 | max: 2 }}` will output ` max=2`
 
-* `context.setAsyncFilter(name, fn)` Set the async filter. Example:
+* **Set the async filter** `context.setAsyncFilter(name, fn)`
+
+Example:
 
 ```javascript
 context.setAsyncFilter('max', function (a, b, callback, context) {
@@ -133,7 +143,9 @@ context.setAsyncFilter('max', function (a, b, callback, context) {
 
 Template `max={{ 1 | max: 2 }}` will output ` max=2`
 
-* `context.onInclude(fn)` Set the include file handler. Example:
+* **Set the include file handler** `context.onInclude(fn)`
+
+Example:
 
 ```javascript
 context.onInclude(function (name, callback) {
@@ -151,21 +163,27 @@ context.onInclude(function (name, callback) {
 });
 ```
 
-* `context.getBuffer()` Get the template output buffer. Example:
+* **Get the template output buffer** `context.getBuffer()`
+
+Example:
 
 ```javascript
 var html = context.getBuffer();
 console.log(html);
 ```
 
-* `context.getBuffer()` Returns the template output buffer, and clear. Example:
+* **Returns the template output buffer, and clear** `context.getBuffer()`
+
+Example:
 
 ```javascript
 var html = context.clearBuffer();
 console.log(html);
 ```
 
-* `context.fetchLocals(list, callback)` Get the locals value, this is useful in your custom tag. Example:
+* **Get the locals value, this is useful in your custom tag** `context.fetchLocals(list, callback)`
+
+Example:
 
 ```javascript
 context.setLocals('a', 123);
@@ -186,7 +204,9 @@ context.fetchLocals(['a', 'b'], function (err, v) {
 });
 ```
 
-* `context.callFilter(name, args, callback)` Call the filter, this is useful in your custom tag. Example:
+* **Call the filter, this is useful in your custom tag** `context.callFilter(name, args, callback)`
+
+Example:
 
 ```javascript
 context.setAsyncFilter('max', function (a, b, callback) {
