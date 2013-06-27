@@ -1,7 +1,6 @@
+## Quick Start
 
-# Quick Start
-
-## 1. Parse your template: tinyliquid.parse(template, [options])
+### 1. Parse your template: tinyliquid.parse(template, [options])
 
 Will returns an array, the result can use in `tinyliquid.run` function.
 
@@ -11,7 +10,7 @@ Example:
 var ast = tinyliquid.parse('Hello, {{name}}');
 ```
 
-## 2. Create a new context: tinyliquid.newContext([options])
+### 2. Create a new context: tinyliquid.newContext([options])
 
 Will returns an object, the result can use in `tinyliquid.run` function.
 
@@ -25,7 +24,7 @@ var context = tinyliquid.newContext({
 });
 ```
 
-## 3. Render your template: tinyliquid.run(ast, context, callback)
+### 3. Render your template: tinyliquid.run(ast, context, callback)
 
 Call `context.getBuffer()` to get the results.
 
@@ -46,5 +45,5 @@ tinyliquid.run(ast, context, function (err) {
 });
 ```
 
-# The Context Object
+## The Context Object
 
