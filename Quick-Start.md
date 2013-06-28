@@ -1,5 +1,3 @@
-## Quick Start
-
 ### 1. Parse your template: tinyliquid.parse(template, [options])
 
 Will returns an array, the result can use in `tinyliquid.run` function.
@@ -44,6 +42,3 @@ tinyliquid.run(ast, context, function (err) {
   // will output: Hello, Lei
 });
 ```
-
-
-## Custom Tag
