@@ -3,7 +3,7 @@ When complie a template, you can pass the `customTag` option to set your custom 
 Example:
 
 ```javascript
-var ast = tinyliquid.compile('{% say_hello name %}', {
+var render = tinyliquid.compile('{% say_hello name %}', {
   customTag: {
     say_hello: function (context, name, body) {
       // the first argument is the current parser context, different with tinyliquid.newContext()
@@ -20,7 +20,7 @@ var ast = tinyliquid.compile('{% say_hello name %}', {
 
 var context = tinyliquid.newContext();
 context.setLocals('name', 'world');
-tinyliquid.run(ast, context, function (err) {
+render(context, function (err) {
   if (err) console.error(err);
   console.log(context.getBuffer());  // will output "Hello, world!"
 });
