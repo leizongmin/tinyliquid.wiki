@@ -20,7 +20,7 @@ var ast = tinyliquid.compile('{% say_hello name %}', {
 
 var context = tinyliquid.newContext();
 context.setLocals('name', 'world');
-tinyliquid.render(ast, context, function (err) {
+tinyliquid.run(ast, context, function (err) {
   if (err) console.error(err);
   console.log(context.getBuffer());  // will output "Hello, world!"
 });
