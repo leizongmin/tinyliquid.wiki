@@ -1,9 +1,3 @@
-Filters manipulate the output of variables. Filters look like this <nowiki>{{ variablename | filtername }}. For example:
-
-```
-{{ product.title | upcase }}
-```
-
 Filters manipulate the output of variables. Filters look like this `{{ variablename | filtername }}`. For example:
 
 ```
