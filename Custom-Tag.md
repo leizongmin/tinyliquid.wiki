@@ -1,10 +1,10 @@
-When complie a template, you can pass the `customTag` option to set your custom tag parser.
+When complie a template, you can pass the `customTags` option to set your custom tag parser.
 
 Example:
 
 ```javascript
 var render = tinyliquid.compile('{% say_hello name %}', {
-  customTag: {
+  customTags: {
     say_hello: function (context, name, body) {
       // the first argument is the current parser context, different with tinyliquid.newContext()
       // the second argument is the current tag name, in this example is "say_hello"
