@@ -38,12 +38,12 @@ var customTags = {};
 //   {% for post in posts %}{{post.title}}{% endfor %}
 // {% endpaginate %}
 customTags.paginate = function (context, name, body) {
-  // Example:     body='posts by 30';
-  // Convert to:  {% assign posts = 30 | query_posts_list: query_page %}
+  // Example:     {% paginate posts by 30 %}
+  // Convert to:  {% assign posts = "posts" | query_list: 30, query_page %}
   var bs = body.split(/\s+/);
   var n = bs[0];
   var p = bs[2];
-  var tpl = '{% assign ' + n + ' = ' + p + ' | query_' + n + '_list: query_page %}';
+  var tpl = '{% assign ' + n + ' = "' + n + '" | query_list: ' + p + ', query_page %}';
   context.astStack.push(tinyliquid.parse(tpl));
 };
 customTags.endpaginate = function (context, name, body) {
@@ -55,18 +55,23 @@ var tpl = '{% paginate data by 30 %}' +
           '{% endpaginate %}';
 var render = tinyliquid.compile(tpl, {customTags: customTags});
 var context = tinyliquid.newContext();
-// we need a locals variable "query_page" and a filter "query_data_list"
+// we need a locals variable "query_page" and a filter "query_list"
 // "query_page" is the current page number
 // "query_data_list" use to get the data list
 context.setLocals('query_page', 1);
-context.setAsyncFilter('query_data_list', function (size, page, callback) {
-  // the first argument is the page size
-  // the second argument is the page number
+context.setAsyncFilter('query_list', function (name, size, page, callback) {
+  // the first argument is the data list name
+  // the second argument is the page size
+  // the third argument is the page number
   // do something to query the data...
-  setTimeout(function () {
-    var data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    callback(null, data);
-  }, 100);
+  if (name === 'data') {
+    setTimeout(function () {
+      var data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      callback(null, data);
+    }, 100);
+  } else {
+    callback(null, []);
+  }
 });
 // now rendering
 render(context, function (err) {
