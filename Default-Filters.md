@@ -4,6 +4,8 @@ Filters manipulate the output of variables. Filters look like this `{{ variablen
 {{ name | upcase }}
 ```
 
+**Notes: The filters is not case sensitive.**
+
 ### HTML Tags
 
 *  {{'url' | **img_tag**: 'alt'}}  generate `<img>` tag
