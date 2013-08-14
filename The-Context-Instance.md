@@ -107,7 +107,7 @@ context.onInclude(function (name, callback) {
   fs.readFile(resolveTemplatePath(name), 'utf8', function (err, text) {
     if (err) return callback(err);
     // 2. compile the template
-    var ast = tinyliquid.compile(text);
+    var ast = tinyliquid.parse(text);
     // 3. callback
     callback(null, ast);
   });
