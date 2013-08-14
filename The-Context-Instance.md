@@ -155,7 +155,7 @@ context.fetchLocals(['a', 'b'], function (err, v) {
 });
 ```
 
-* **Call the filter, this is useful in your custom tag** `context.callFilter(name, args, callback)`
+* **Call the filter, this is useful in your custom filter** `context.callFilter(name, args, callback)`
 
 Example:
 
