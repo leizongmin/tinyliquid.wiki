@@ -91,7 +91,7 @@ Example:
     
     {% include "header" with data %}
 
-Variables support: see issue #11 
+Variables support: see issue [#11](https://github.com/leizongmin/tinyliquid/issues/11)
     
     
 ### Do not interpret: {%raw%} ... {%endraw%}
