@@ -90,6 +90,8 @@ Example:
     {% include "header" %}
     
     {% include "header" with data %}
+
+Variables support: see issue #11 
     
     
 ### Do not interpret: {%raw%} ... {%endraw%}
