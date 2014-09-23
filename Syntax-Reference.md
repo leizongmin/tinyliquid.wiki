@@ -98,7 +98,11 @@ Variables support: see issue [#11](https://github.com/leizongmin/tinyliquid/issu
 
 Example:
 
-    {% raw %}{{ 5 | plus: 6 }}{% endraw %} renders: '{{ 5 | plus: 6 }}' not '11'.
+    {% raw %}{{ 5 | plus: 6 }}{% endraw %}
+
+Output:
+
+    {{ 5 | plus: 6 }}
 
     
 ### Comment (omitted from output): {%comment%} ... {%endcomment%}
