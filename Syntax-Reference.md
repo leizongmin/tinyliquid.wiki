@@ -122,3 +122,7 @@ Output:
     
     
 Syntax reference can be found here: http://wiki.shopify.com/Liquid
+
+### Extends: {% extends %} and {% block %}...{% endblock %}
+
+see https://github.com/leizongmin/tinyliquid/issues/21
