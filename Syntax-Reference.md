@@ -39,6 +39,10 @@ Example:
     {% for item in array %}
       {{ item }}
     {% endfor %}
+
+    {% for item in (1..10) %}
+      {{ item }}
+    {% endfor %}
     
     {% for item in array offset:2 limit:3 %}
       {{ item }}
@@ -48,6 +52,7 @@ Example:
       {{ item }}
     {% endtablerow %}
     
+You can use variables for range `(1..10)`, such as `(1..num)` and `(start..end)`, for more detail see issue [#32](https://github.com/leizongmin/tinyliquid/issues/32)
 
 ### Variable assignment:  {%assign name = "value"%}
 
