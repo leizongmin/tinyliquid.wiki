@@ -22,7 +22,7 @@ context.from(otherContext);
 
 ### 2. Methods
 
-* **Set the locals variable** `context.setLocals(name, value)`
+#### Set the locals variable `context.setLocals(name, value)`
 
 Example:
 
@@ -32,7 +32,7 @@ context.setLocals('a', 123);
 
 Template `a={{a}}` will output `a=123`
 
-* **Set the locals variable, will get the value from call the function** `context.setSyncLocals(name, fn)`
+#### Set the locals variable, will get the value from call the function `context.setSyncLocals(name, fn)`
 
 Example:
 
@@ -46,7 +46,7 @@ context.setSyncLocals('a', function (name, context) {
 
 Template `a={{a}}` will output `a=a:123`
 
-* **Set the locals variable, will get the value from call the async function** `context.setAsyncLocals(name, fn)`
+#### Set the locals variable, will get the value from call the async function `context.setAsyncLocals(name, fn)`
 
 Example:
 
@@ -63,7 +63,7 @@ context.setAsyncLocals('a', function (name, callback, context) {
 
 Template `a={{a}}` will output `a=a:123`
 
-* **Set the sync filter** `context.setFilter(name, fn)`
+#### Set the sync filter `context.setFilter(name, fn)`
 
 Example:
 
@@ -77,7 +77,7 @@ context.setFilter('max', function (a, b, context) {
 
 Template `max={{ 1 | max: 2 }}` will output ` max=2`
 
-* **Set the async filter** `context.setAsyncFilter(name, fn)`
+#### Set the async filter `context.setAsyncFilter(name, fn)`
 
 Example:
 
@@ -94,7 +94,7 @@ context.setAsyncFilter('max', function (a, b, callback, context) {
 
 Template `max={{ 1 | max: 2 }}` will output ` max=2`
 
-* **Set the include file handler** `context.onInclude(fn)`
+#### Set the include file handler `context.onInclude(fn)`
 
 Example:
 
@@ -114,7 +114,7 @@ context.onInclude(function (name, callback) {
 });
 ```
 
-* **Get the template output buffer** `context.getBuffer()`
+#### Get the template output buffer `context.getBuffer()`
 
 Example:
 
@@ -123,7 +123,7 @@ var html = context.getBuffer();
 console.log(html);
 ```
 
-* **Returns the template output buffer, and clear** `context.getBuffer()`
+#### Returns the template output buffer, and clear `context.getBuffer()`
 
 Example:
 
@@ -132,7 +132,7 @@ var html = context.clearBuffer();
 console.log(html);
 ```
 
-* **Get the locals value, this is useful in your custom tag** `context.fetchLocals(list, callback)`
+#### Get the locals value, this is useful in your custom tag `context.fetchLocals(list, callback)`
 
 Example:
 
@@ -155,7 +155,7 @@ context.fetchLocals(['a', 'b'], function (err, v) {
 });
 ```
 
-* **Call the filter, this is useful in your custom filter** `context.callFilter(name, args, callback)`
+#### Call the filter, this is useful in your custom filter `context.callFilter(name, args, callback)`
 
 Example:
 
