@@ -1,4 +1,4 @@
-When complie a template, you can pass the `customTags` option to set your custom tag parser.
+When you compile a template, you can pass the `customTags` option to set your custom tag parser.
 
 Example:
 
