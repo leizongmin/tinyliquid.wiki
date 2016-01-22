@@ -4,7 +4,6 @@ Example:
 
     Hello, {{ name }}
     Hello, {{ name | escape }}  // variable value to escape
-    
 
 ### Functions (Filters): {{value|method}}
 
@@ -13,7 +12,7 @@ Example:
     Uppercase: {{ name | upcase }}
     The time now is: {{ "now" | date: "%H:%M:%S" }}
     Nesting: {{ name |  upcase | split: '-' }}
-    
+    Get specific item index: {{ social_links | get:1  }}
 
 ### Conditional: {%if condition%} ... {%else%} ... {%endif%}
 
